@@ -10,3 +10,24 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Match the 7-day min-release-age used for local installs
+    cooldown:
+      default-days: 7
+    groups:
+      # React Router packages pin each other's versions, so they must move together
+      react-router:
+        patterns:
+          - "react-router"
+          - "@react-router/*"
+      # Everything else that is a minor or patch update arrives as one weekly PR
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Keep Node types on the Node major used in CI
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
